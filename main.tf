@@ -5,7 +5,7 @@ terraform {
     }
   }
   required_version = ">= 0.13"
-  }
+}
 
 provider "yandex" {
   service_account_key_file = var.yandex_service_account_key_file
@@ -15,27 +15,27 @@ provider "yandex" {
 }
 
 locals {
-  vpc_name = "${var.env_name} ${var.vpc_name}"
+  vpc_name     = "${var.env_name} ${var.vpc_name}"
   cluster_name = "${var.cluster_name}-${var.env_name}"
 }
 
 ## Определение Yandex Cloud VPC
 resource "yandex_vpc_network" "main" {
-  name        = local.vpc_name
+  name = local.vpc_name
 }
 
 resource "yandex_vpc_subnet" "public-subnet-a" {
-  name                  = "${local.vpc_name}-public-subnet-a"
-  network_id            = yandex_vpc_network.main.id
-  v4_cidr_blocks        = [var.public_subnet_a_cidr]
-  zone                  = var.yc_zone_a
+  name           = "${local.vpc_name}-public-subnet-a"
+  network_id     = yandex_vpc_network.main.id
+  v4_cidr_blocks = [var.public_subnet_a_cidr]
+  zone           = var.yc_zone_a
 }
 
 resource "yandex_vpc_subnet" "public-subnet-b" {
-  name                  = "${local.vpc_name}-public-subnet-b"
-  network_id            = yandex_vpc_network.main.id
-  v4_cidr_blocks        = [var.public_subnet_b_cidr]
-  zone                  = var.yc_zone_b
+  name           = "${local.vpc_name}-public-subnet-b"
+  network_id     = yandex_vpc_network.main.id
+  v4_cidr_blocks = [var.public_subnet_b_cidr]
+  zone           = var.yc_zone_b
 }
 
 resource "yandex_vpc_subnet" "private-subnet-a" {

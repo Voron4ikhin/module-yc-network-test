@@ -18,17 +18,17 @@ variable "cluster_name" {
 
 variable "yandex_folder_id" {
   description = "Folder ID"
-  type = string
+  type        = string
 }
 
 variable "yandex_cloud_id" {
   description = "Cloud ID"
-  type = string
+  type        = string
 }
 
 variable "yandex_service_account_key_file" {
   description = "Route to key file"
-  type = string
+  type        = string
 }
 
 # AWS регион заменяем на Yandex Cloud регион
